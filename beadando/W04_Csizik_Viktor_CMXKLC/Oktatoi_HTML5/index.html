@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c572c">
+  <meta name="description" content="MeetingNotes – helyi AI-alapú hangátiratok, megbeszélés-összesítők és beszélőprofilok.">
+  <title>MeetingNotes – Megbeszélések intelligensen</title>
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/site.css?v=174rc2single3">
+  <!-- A külön weboldal kizárólag a MeetingNotesAPI-t hívja; nincs benne API-kulcs. -->
+  <script src="./js/config.js" defer></script>
+  <script src="./js/markdown.js?v=174rc2single3" defer></script>
+  <script src="./js/app.js?v=174rc2single3" defer></script>
+</head>
+<body>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM9 21v-8h6v8"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 9v6m4-10v14m4-16v18m4-14v10m4-13v16m4-11v6"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 14h8M8 18h6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M2 21v-2a5 5 0 0 1 10 0v2m5-15a3 3 0 0 1 0 6m1 4a5 5 0 0 1 4 5"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h7M11 17h7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v14m-6-6 6 6 6-6M4 19v2h16v-2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-1 14H7L6 7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5 9a8 8 0 0 1 14-2l1 5M4 12l1 5a8 8 0 0 0 14-2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6m0-10h.01"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 15v-4a9 9 0 0 1 18 0v4M3 15v4h4v-7H3v3zm18 0v4h-4v-7h4v3z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  </svg>
+
+  <div class="app-frame" id="appFrame">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand" aria-label="MeetingNotes">
+        <img src="./assets/logo.svg" alt="MeetingNotes" width="46" height="46">
+        <div><b>MeetingNotes</b><small>AI megbeszéléskezelő</small></div>
+      </div>
+      <div class="sidebar-label">MUNKATERÜLET</div>
+      <nav class="nav-list" aria-label="Fő navigáció">
+        <button class="nav-link is-active" data-nav="dashboard"><svg><use href="#i-home"/></svg><span>Áttekintés</span></button>
+        <button class="nav-link" data-nav="new"><svg><use href="#i-mic"/></svg><span>Új megbeszélés</span></button>
+        <button class="nav-link" data-nav="results"><svg><use href="#i-file"/></svg><span>Átiratok és összesítők</span></button>
+        <button class="nav-link" data-nav="people"><svg><use href="#i-users"/></svg><span>Beszélőprofilok</span></button>
+        <button class="nav-link" data-nav="system"><svg><use href="#i-server"/></svg><span>Rendszerállapot</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><svg><use href="#i-lock"/></svg><span>A hanganyag feldolgozása a saját OmegaAI-kiszolgálón történik.</span></div>
+        <div class="user-info"><span class="avatar" id="userAvatar">M</span><span class="user-text"><b id="clientName">MeetingNotes</b><small id="tenantName">Bejelentkezés szükséges</small></span><button class="icon-btn" id="changePasswordBtn" aria-label="Jelszóváltoztatás" title="Jelszóváltoztatás"><svg><use href="#i-lock"/></svg></button><button class="icon-btn" id="logoutBtn" aria-label="Kijelentkezés" title="Kijelentkezés"><svg><use href="#i-close"/></svg></button></div>
+      </div>
+    </aside>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left"><button class="icon-btn mobile-menu" id="menuBtn" aria-label="Menü megnyitása"><svg><use href="#i-menu"/></svg></button><div class="breadcrumb">MeetingNotes <span>/</span> <strong id="breadcrumbCurrent">Áttekintés</strong></div></div>
+        <div class="topbar-right"><span class="date-pill" id="todayDate"></span><button class="connection-pill" id="connectionPill" title="Kattints a rendszerállapot megnyitásához"><span class="status-dot is-wait" id="connectionDot"></span><span id="connectionText">Kapcsolódás...</span></button></div>
+      </header>
+
+      <div class="content">
+        <section class="view is-visible" data-view="dashboard" aria-labelledby="dashboardTitle">
+          <div class="hero"><div class="hero-pattern"></div><div class="hero-body"><span class="eyebrow light"><svg><use href="#i-spark"/></svg> OFFLINE AI · MEETINGNOTES</span><h1 id="dashboardTitle">A megbeszélésekből<br><em>használható tudás.</em></h1><p>Rögzítsd vagy töltsd fel a hanganyagot. A Whisper átiratot készít, a pyannote elkülöníti a beszélőket, a Qwen pedig elkészíti az összesítőt.</p><div class="hero-actions"><button class="btn btn-white" data-action="go-record"><svg><use href="#i-mic"/></svg> Hangfelvétel indítása</button><button class="btn btn-outline-light" data-action="go-upload"><svg><use href="#i-upload"/></svg> Fájl feltöltése</button></div></div><div class="hero-decoration" aria-hidden="true"><div class="hero-orb"><svg><use href="#i-wave"/></svg></div><div class="hero-float float-1"><svg><use href="#i-file"/></svg> Magyar átirat</div><div class="hero-float float-2"><svg><use href="#i-spark"/></svg> AI összesítő</div></div></div>
+          <div class="stats-grid"><article class="stat-card"><div class="stat-icon soft-green"><svg><use href="#i-wave"/></svg></div><div><span>Feldolgozás alatt</span><b id="statRunning">—</b><small>Jelenlegi munkafolyamat</small></div></article><article class="stat-card"><div class="stat-icon soft-gold"><svg><use href="#i-clock"/></svg></div><div><span>Sorban előtted</span><b id="statAhead">—</b><small>A kiválasztott munkánál</small></div></article><article class="stat-card"><div class="stat-icon soft-mint"><svg><use href="#i-users"/></svg></div><div><span>Beszélőprofilok</span><b id="statPeople">—</b><small>Az alkalmazás adatbázisában</small></div></article><article class="stat-card"><div class="stat-icon soft-blue"><svg><use href="#i-headphones"/></svg></div><div><span>Tárolt hangminták</span><b id="statSamples">—</b><small>Maximum 20 / személy</small></div></article></div>
+          <div class="section-head"><div><h2>Legutóbbi megbeszélések</h2><p>A böngészőben megjegyzett feladatazonosítók, a szerverről lekért aktuális állapottal.</p></div><button class="link-btn" data-nav="results">Összes megnyitása <svg><use href="#i-arrow"/></svg></button></div>
+          <div class="panel job-list" id="dashboardJobs"><div class="empty"><svg><use href="#i-file"/></svg><b>Még nincs megjeleníthető megbeszélés</b><span>Indítsd el az első hangfeldolgozást.</span></div></div>
+        </section>
+
+        <section class="view" data-view="new" aria-labelledby="newTitle">
+          <div class="page-heading"><span class="eyebrow">ÚJ FELDOLGOZÁS</span><h1 id="newTitle">Új megbeszélés</h1><p>Hangfájl feltöltése vagy új hangfelvétel készítése, majd magyar átirat és összesítő generálása.</p></div>
+          <div class="two-column new-grid"><div class="panel padded"><div class="segmented" role="tablist" aria-label="Hangforrás"><button class="selected" id="uploadTab" role="tab" aria-selected="true"> <svg><use href="#i-upload"/></svg> Fájl feltöltése</button><button id="recordTab" role="tab" aria-selected="false"><svg><use href="#i-mic"/></svg> Hangfelvétel</button></div>
+            <div id="uploadPanel" class="source-panel"><div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Hangfájl kiválasztása"><div class="drop-symbol"><svg><use href="#i-upload"/></svg></div><b>Húzd ide a hangfájlt</b><span>vagy kattints a tallózáshoz</span><small>MP3, WAV, M4A, OGG, WEBM, MP4, AAC, FLAC · legfeljebb 100 MB (API-konfigurációtól függ)</small><input type="file" id="meetingFile" accept=".mp3,.wav,.m4a,.ogg,.webm,.mp4,.aac,.flac,.3gp,audio/*" hidden></div></div>
+            <div id="recordPanel" class="source-panel" hidden><div class="record-studio"><div class="record-indicator"><span class="rec-dot"></span><span id="recordStatus">Mikrofonra kész</span></div><canvas id="recordWave" width="560" height="120" aria-label="Mikrofon hanghulláma"></canvas><div class="record-timer" id="recordTimer">00:00</div><div class="record-actions"><button class="btn btn-primary" id="recordStart"><svg><use href="#i-mic"/></svg> Felvétel indítása</button><button class="btn btn-danger" id="recordStop" disabled><svg><use href="#i-stop"/></svg> Leállítás</button></div><small>Hangfelvételhez böngészőengedély és localhost vagy HTTPS szükséges.</small></div></div>
+            <div id="chosenFile" class="chosen-file" hidden><svg><use href="#i-file"/></svg><div><b id="chosenFilename">—</b><span id="chosenFileSize">—</span></div><button class="icon-btn" id="clearFile" title="Kiválasztás törlése" aria-label="Fájl törlése"><svg><use href="#i-close"/></svg></button></div><audio id="recordPreview" controls class="audio-preview" hidden></audio>
+          </div><div class="panel padded"><h2>Feldolgozás beállításai</h2><form id="uploadForm"><label class="field">Megbeszélés címe<input id="meetingTitle" required maxlength="150" placeholder="Például: Bizottsági ülés – 2026. november 9."></label><label class="field">Időpont<input id="meetingDate" type="datetime-local"></label><div class="toggle-row"><div><b>Beszélők elkülönítése</b><small>A pyannote megkeresi a különböző beszélőket.</small></div><label class="switch"><input id="diarizeToggle" type="checkbox" checked><span></span></label></div><div class="toggle-row"><div><b>Magyar összesítő készítése</b><small>A Qwen a kész átirat alapján összefoglalót generál.</small></div><label class="switch"><input id="summaryToggle" type="checkbox" checked><span></span></label></div><button class="btn btn-primary btn-full" id="submitMeeting" type="submit"><svg><use href="#i-spark"/></svg> Feldolgozás indítása <svg><use href="#i-arrow"/></svg></button><div class="upload-progress" id="uploadProgress" hidden><div><b id="uploadPercent">0%</b> Feltöltés folyamatban...</div><div class="progress-track"><span id="uploadProgressBar" style="width:0%"></span></div></div></form><div class="hint"><svg><use href="#i-info"/></svg><span>Több egyidejű feltöltésnél a központi munkasor automatikusan sorba állítja a feladatokat, és mutatja, hány feldolgozás van még előtted.</span></div></div></div>
+        </section>
+
+        <section class="view" data-view="results" aria-labelledby="resultsTitle"><div class="page-heading with-action"><div><span class="eyebrow">ÁTIRATOK ÉS ÖSSZESÍTŐK</span><h1 id="resultsTitle">Feldolgozott megbeszélések</h1><p>Élő előrehaladás, magyar átirat, beszélők és Qwen-összesítő egy felületen.</p></div><button class="btn btn-soft" data-action="go-upload"><svg><use href="#i-plus"/></svg> Új feltöltés</button></div>
+          <div class="panel lookup-panel"><label class="field field-inline">Feladatazonosító<input id="lookupJob" placeholder="32 karakteres OmegaAI job ID" autocomplete="off" spellcheck="false"></label><button class="btn btn-primary" id="lookupBtn">Megnyitás</button></div>
+          <div class="list-tools"><button type="button" id="restoreHiddenJobs" class="btn btn-subtle" hidden>Elrejtett bejegyzések visszaállítása</button></div>
+          <div class="panel job-list" id="resultsJobs"></div>
+          <div class="panel padded job-detail" id="jobDetail" hidden><div class="detail-header"><div><span class="eyebrow" id="detailJobId">FELADAT</span><h2 id="detailTitle">Megbeszélés</h2></div><div class="detail-actions"><button class="btn btn-subtle" id="refreshJob"><svg><use href="#i-refresh"/></svg> Frissítés</button><button class="btn btn-subtle" id="cancelJob"><svg><use href="#i-close"/></svg> Megszakítás</button><button class="btn btn-danger" type="button" id="deleteCurrentJob"><svg><use href="#i-trash"/></svg> Törlés</button></div></div>
+            <div class="processing-banner"><div class="processing-top"><span id="jobStatusBadge" class="status-badge">Várakozás</span><span id="jobPercent" class="big-percent">0%</span></div><div class="progress-track big"><span id="jobProgressBar" style="width:0%"></span></div><p id="jobStageText">Feldolgozásra vár...</p><div class="progress-meta" id="jobProgressMeta"></div></div>
+            <div class="resume-panel" id="resumePanel" hidden role="region" aria-label="Qwen összesítés folytatása">
+              <div class="resume-symbol"><svg><use href="#i-refresh"/></svg></div>
+              <div class="resume-copy"><strong>A feldolgozás megszakadt, de az átirat megmaradt.</strong><p id="resumeDescription">A Qwen összesítő folytatható a már kész átiratból. Nem kell újra feltöltened a hangot.</p></div>
+              <button type="button" class="btn btn-primary" id="resumeSummaryBtn">Összesítő folytatása</button>
+            </div>
+            <div class="pipeline" id="pipeline"><span data-step="queued">Sor</span><span data-step="convert">Előkészítés</span><span data-step="whisper">Átirat</span><span data-step="diarization">Beszélők</span><span data-step="summary">Összesítő</span></div>
+            <div class="content-tabs" role="tablist" aria-label="Eredmények"><button class="selected" data-result-tab="transcript">Átirat</button><button data-result-tab="segments">Beszélőszakaszok</button><button data-result-tab="summary">Összesítő</button><button data-result-tab="matching">Beszélőazonosítás</button></div>
+            <div class="result-pane" data-result-pane="transcript"><div class="result-toolbar"><label class="inline-check"><input id="suggestedNamesInTranscript" type="checkbox" checked> Beszélőnevek megjelenítése</label><label class="search-input"><svg><use href="#i-search"/></svg><input id="transcriptSearch" placeholder="Keresés az átiratban..."></label><button class="btn btn-subtle" id="copyTranscript"><svg><use href="#i-copy"/></svg> Másolás</button><button class="btn btn-subtle" id="downloadTranscript"><svg><use href="#i-down"/></svg> TXT</button></div><div class="transcript-content" id="transcriptContent"><div class="empty compact">Az átirat a feldolgozás után jelenik meg.</div></div></div>
+            <div class="result-pane" data-result-pane="segments" hidden><div class="result-toolbar"><p>Beszélőnként címkézett, időbélyeges szakaszok.</p><button class="btn btn-subtle" id="downloadSegments"><svg><use href="#i-down"/></svg> JSON</button></div><label class="inline-check consent-row"><input id="voiceConsentSegments" type="checkbox"> Ellenőriztem a hozzájárulást: a jóváhagyott beszélő leghosszabb hangrészletei menthetők a profiljához (legfeljebb 20).</label><div id="segmentsContent" class="segments-list"><div class="empty compact">Beszélőszakasz még nem áll rendelkezésre.</div></div></div>
+            <div class="result-pane" data-result-pane="summary" hidden><div class="result-toolbar"><p>Qwen-alapú összefoglaló, élő generálással.</p><button class="btn btn-subtle" id="regenerateSummary"><svg><use href="#i-refresh"/></svg> Újragenerálás</button><button class="btn btn-subtle" id="shareSummary"><svg><use href="#i-copy"/></svg> Megosztás</button><button class="btn btn-subtle" id="downloadSummary"><svg><use href="#i-down"/></svg> Markdown (.md)</button></div><div class="summary-content" id="summaryContent">Az összesítő a feldolgozás után jelenik meg.</div></div>
+            <div class="result-pane" data-result-pane="matching" hidden><div class="matching-head"><div><h3>Automatikus beszélőjavaslatok</h3><p>Az ismert hangprofilokat a kész felvételhez hasonlítjuk. Az egyezés nem bizonyítja a személyazonosságot.</p></div><button class="btn btn-soft" id="suggestBtn"><svg><use href="#i-spark"/></svg> Azonosítás frissítése</button></div><div id="matchingList" class="matching-list"><div class="empty compact">A felismerési javaslatok a feldolgozás befejezése után jelennek meg.</div></div><label class="inline-check consent-row"><input id="voiceConsentMatching" type="checkbox"> A hangminták mentéséhez szükséges hozzájárulást ellenőriztem; a leghosszabb, tiszta szakaszok (max. 20/személy) automatikusan menthetők.</label><div id="autoEnrollmentInfo" class="enrollment-info" aria-live="polite"></div><button class="btn btn-primary" id="approveBtn" hidden><svg><use href="#i-check"/></svg> Ellenőrzött nevek jóváhagyása</button><div class="hint"><svg><use href="#i-info"/></svg><span>A hanghasonlósági százalék nem valószínűség. A bizonytalan eredmény ismeretlen marad, és kézzel javítható.</span></div></div>
+          </div>
+        </section>
+
+        <section class="view" data-view="people" aria-labelledby="peopleTitle"><div class="page-heading"><span class="eyebrow">BESZÉLŐK ÉS HANGPROFILOK</span><h1 id="peopleTitle">Beszélőprofilok</h1><p>Név, munkahely, munkakör és akár 20 hangminta személyenként, a bejelentkezett felhasználó saját SQLite-adatbázisában.</p></div><div class="release-stamp" id="releaseStamp" aria-label="Frontend verzió"></div><div class="two-column people-grid"><div class="panel padded"><h2>Új személy hozzáadása</h2><form id="personForm"><label class="field">Teljes név *<input id="personName" required maxlength="200" placeholder="Például: Kovács Anna"></label><label class="field">Munkahely / szervezet<input id="personOrg" maxlength="250" placeholder="Például: Városi Önkormányzat"></label><label class="field">Munkakör / pozíció<input id="personPosition" maxlength="250" placeholder="Például: irodavezető"></label><label class="field">Választott tisztség (opcionális)<input id="personElected" maxlength="250" placeholder="Például: képviselő"></label><button class="btn btn-primary btn-full" type="submit"><svg><use href="#i-plus"/></svg> Személy mentése</button></form><div class="hint"><svg><use href="#i-lock"/></svg><span>A hangprofilok biometrikus adatok: csak megfelelő jogalap és dokumentált, kifejezett hozzájárulás mellett rögzíthetők.</span></div></div><div class="panel padded"><div class="section-head inset"><div><h2>Nyilvántartott személyek</h2><p id="peopleCountText">0 személy</p></div><button id="reloadPeople" class="icon-btn" aria-label="Lista frissítése"><svg><use href="#i-refresh"/></svg></button></div><div class="person-list" id="peopleList"><div class="empty compact">Nincs még rögzített személy.</div></div></div></div>
+          <div class="panel padded sample-manager" id="sampleManager" hidden><div class="section-head inset"><div><span class="eyebrow">HANGPROFIL BETANÍTÁSA</span><h2 id="selectedPersonName">Kiválasztott személy</h2><p id="selectedPersonInfo">—</p></div><button class="btn btn-subtle" id="closeSampleManager">Bezárás</button></div><div class="sample-progress-top"><div><b id="sampleCountLabel">0 / 20 hangminta</b><small>Javasolt: több különböző tiszta, 3–90 másodperces minta.</small></div><div class="small-progress"><span id="sampleCountBar" style="width:0%"></span></div></div><div class="two-column sample-grid"><div><h3>Új hangminta</h3><label class="field">Hangfájl kiválasztása<input id="sampleFile" type="file" accept="audio/*,.mp3,.wav,.webm,.m4a,.ogg,.flac"></label><div class="record-inline"><button id="sampleRecordStart" class="btn btn-subtle"><svg><use href="#i-mic"/></svg> Hangminta felvétele</button><button id="sampleRecordStop" class="btn btn-subtle" disabled><svg><use href="#i-stop"/></svg> Leállítás</button><span id="sampleRecordTimer" class="mono">00:00</span></div><audio id="samplePreview" controls hidden></audio><label class="field">A hozzájárulás dokumentálása<textarea id="consentNote" rows="2" maxlength="500" placeholder="Például: A személy 2026.11.09-én kifejezetten hozzájárult hangprofilja rögzítéséhez."></textarea></label><label class="checkline"><input id="consentConfirmed" type="checkbox"><span>Igazolom a hangminta kezeléséhez adott kifejezett hozzájárulást.</span></label><button class="btn btn-primary" id="enrollBtn"><svg><use href="#i-plus"/></svg> Hangminta feldolgozása</button><div class="enroll-feedback" id="enrollFeedback" hidden></div></div><div><h3>Mentett hangminták</h3><div class="sample-list" id="sampleList"><div class="empty compact">Nincs még feltöltött hangminta.</div></div></div></div></div>
+        </section>
+
+        <section class="view" data-view="system" aria-labelledby="systemTitle"><div class="page-heading"><span class="eyebrow">RENDSZER</span><h1 id="systemTitle">Kapcsolat és diagnosztika</h1><p>A MeetingNotesAPI és az OmegaAI szolgáltatás állapotának ellenőrzése.</p></div><div class="two-column system-grid"><div class="panel padded"><div class="section-head inset"><h2>Szolgáltatásállapot</h2><button class="btn btn-subtle" id="refreshSystem"><svg><use href="#i-refresh"/></svg> Újraellenőrzés</button></div><div class="status-table"><div><span>MeetingNotesAPI</span><b id="stateMeetingApi">Kapcsolódás...</b></div><div><span>OmegaAI</span><b id="stateOmega">Kapcsolódás...</b></div><div><span>Felhasználói profiltár</span><b id="stateTenant">—</b></div><div><span>Feldolgozó eszköz</span><b id="stateDevice">—</b></div></div></div><div class="panel padded"><h2>Munkasor</h2><div id="queueInfo" class="queue-details">A munkasor adatai betöltés alatt...</div><div class="hint"><svg><use href="#i-info"/></svg><span>A központi munkasor alapbeállítás szerint egyszerre egy hangfeldolgozást futtat. A saját feladatod pontos sorhelyét a feldolgozási nézet mutatja.</span></div></div></div><div class="panel padded"><h2>Adatvédelem és üzemeltetés</h2><div class="info-grid"><div><svg><use href="#i-lock"/></svg><b>Kulcsok a szerveren</b><span>A böngésző nem kap OmegaAI X-Api-Key kulcsot. A frontend külön webkiszolgálóról fut.</span></div><div><svg><use href="#i-users"/></svg><b>Elkülönített profilok</b><span>A hangminták bejelentkezett felhasználónként elkülönített SQLite-tárban vannak.</span></div><div><svg><use href="#i-server"/></svg><b>Offline AI</b><span>Az AI-feldolgozás a szerverre telepített modellekkel történik.</span></div></div><div class="hint"><svg><use href="#i-info"/></svg><span>Éles üzemnél HTTPS, valódi felhasználói jogosultságkezelés, adatmegőrzési szabályzat és a SQLite-fájlok megfelelő titkosítása szükséges.</span></div></div></section>
+      </div>
+    </main>
+  </div>
+
+  
+  <!-- Ez a bejelentkező felület NEM az API része: a statikus weboldal önálló projekt. -->
+  <div class="login-backdrop" id="loginBackdrop" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="auth-layout">
+      <div class="auth-showcase" aria-hidden="true">
+        <img src="./assets/logo.svg" width="74" height="74" alt="">
+        <span class="auth-eyebrow">MEETINGNOTES · SAJÁT AI-FELDOLGOZÁS</span>
+        <h2>Beszélgetésekből<br><em>használható tudás.</em></h2>
+        <p>Rögzítsd a megbeszélést, kövesd a feldolgozást, kapj magyar átiratot és áttekinthető összefoglalót.</p>
+        <div class="auth-highlights"><span>✓ Magyar nyelv</span><span>✓ Elkülönített hangprofilok</span><span>✓ Biztonságos fiók</span></div>
+        <div class="auth-orbit"></div>
+      </div>
+      <div class="auth-form-card">
+        <div class="auth-header"><img src="./assets/logo.svg" width="49" height="49" alt="MeetingNotes"><div><b>MeetingNotes</b><small>Intelligens megbeszéléskezelő</small></div></div>
+        <div class="auth-switch" id="authSwitch"><button type="button" class="active" data-auth-mode="login">Bejelentkezés</button><button type="button" data-auth-mode="register">Regisztráció</button></div>
+        <h1 id="loginTitle">Üdvözlünk újra!</h1>
+        <p class="auth-intro" id="authIntro">Jelentkezz be az e-mail-címeddel és jelszavaddal.</p>
+        <form id="loginForm" class="auth-fields" data-auth-panel="login">
+          <label class="field">E-mail-cím<input type="email" id="loginEmail" required maxlength="254" autocomplete="username" placeholder="nev@pelda.hu"></label>
+          <label class="field">Jelszó<input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Jelszavad"></label>
+          <button class="btn btn-primary btn-full" type="submit" id="loginButton"><svg><use href="#i-lock"/></svg> Biztonságos belépés</button>
+          <button type="button" class="auth-text-button" data-auth-mode="forgot">Elfelejtetted a jelszavadat?</button>
+        </form>
+        <form id="registerForm" class="auth-fields" data-auth-panel="register" hidden>
+          <label class="field">Teljes név<input id="registerName" required minlength="2" maxlength="100" autocomplete="name" placeholder="Teljes neved"></label>
+          <label class="field">E-mail-cím<input id="registerEmail" type="email" required maxlength="254" autocomplete="email" placeholder="nev@pelda.hu"></label>
+          <label class="field">Jelszó (min. 10 karakter)<input id="registerPassword" type="password" required minlength="10" autocomplete="new-password" placeholder="Nagy- és kisbetű, szám, speciális jel"></label>
+          <label class="field">Jelszó újra<input id="registerPassword2" type="password" required minlength="10" autocomplete="new-password" placeholder="Jelszó ismétlése"></label>
+          <p class="auth-note">A regisztráció után ellenőrző levelet küldünk. Fiókod csak a megerősítés után használható. A hangprofilok kezelése külön hozzájárulást igényel.</p>
+          <button type="submit" class="btn btn-primary btn-full">Fiók létrehozása</button>
+        </form>
+        <form id="forgotForm" class="auth-fields" data-auth-panel="forgot" hidden>
+          <label class="field">Regisztrált e-mail-címed<input id="forgotEmail" type="email" required autocomplete="email" placeholder="nev@pelda.hu"></label>
+          <button type="submit" class="btn btn-primary btn-full">Visszaállító e-mail kérése</button>
+          <button type="button" class="auth-text-button" data-auth-mode="login">Vissza a bejelentkezéshez</button>
+        </form>
+        <form id="resetForm" class="auth-fields" data-auth-panel="reset" hidden>
+          <label class="field">Új jelszó<input id="resetPassword" type="password" required minlength="10" autocomplete="new-password"></label>
+          <label class="field">Új jelszó újra<input id="resetPassword2" type="password" required minlength="10" autocomplete="new-password"></label>
+          <button type="submit" class="btn btn-primary btn-full">Új jelszó mentése</button>
+        </form>
+        <form id="changeForm" class="auth-fields" data-auth-panel="change" hidden>
+          <label class="field">Jelenlegi jelszó<input id="currentPassword" type="password" required autocomplete="current-password"></label>
+          <label class="field">Új jelszó<input id="changePassword" type="password" required minlength="10" autocomplete="new-password"></label>
+          <label class="field">Új jelszó újra<input id="changePassword2" type="password" required minlength="10" autocomplete="new-password"></label>
+          <button type="submit" class="btn btn-primary btn-full">Jelszó megváltoztatása</button>
+          <button type="button" class="auth-text-button" id="closeChange">Mégsem</button>
+        </form>
+        <div class="auth-fields" data-auth-panel="verify" hidden><p class="auth-note">Az e-mailes megerősítés ellenőrzése folyamatban...</p><button type="button" class="auth-text-button" data-auth-mode="login">Vissza a bejelentkezéshez</button></div>
+        <div class="auth-fields" data-auth-panel="email-sent" hidden><p class="auth-note">Ellenőrizd a beérkező leveleidet és a levélszemét mappát is.</p><form id="resendForm"><label class="field">E-mail-cím<input id="resendEmail" type="email" required placeholder="nev@pelda.hu"></label><button type="submit" class="btn btn-soft btn-full">Megerősítő levél újraküldése</button></form><button type="button" class="auth-text-button" data-auth-mode="login">Vissza a bejelentkezéshez</button></div>
+        <p class="login-error" id="loginError" role="alert" hidden></p>
+        <p id="authSuccess" class="auth-success" role="status" hidden></p>
+        <div class="auth-footer">A jelszó csak a MeetingNotesAPI felé kerül elküldésre. Az OmegaAI titkos kulcsai nem találhatók meg a böngészőben.</div>
+      </div>
+    </div>
+  </div>
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+</body>
+</html>

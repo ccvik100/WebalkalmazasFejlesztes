@@ -1,0 +1,1 @@
+Legfeljebb 6 kimondott/leszavazott döntést adj meg. Ha csak javaslat hangzott el, hagyd ki. result=elfogadva vagy elutasítva csak bizonyíték esetén, különben ne kerüljön a listába.

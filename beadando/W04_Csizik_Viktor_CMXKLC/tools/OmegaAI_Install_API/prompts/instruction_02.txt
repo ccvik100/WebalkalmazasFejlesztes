@@ -1,0 +1,1 @@
+CSAK az átiratban szereplő személyneveket vagy tényleges SPEAKER_XX címkéket sorold fel. Minden személy külön sor, felszólalások és teljes mondatok nélkül. Ha nincs igazolható név, csak a SPEAKER címkék maradjanak.

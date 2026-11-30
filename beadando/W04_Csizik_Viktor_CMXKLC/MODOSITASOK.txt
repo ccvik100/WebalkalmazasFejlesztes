@@ -1,0 +1,36 @@
+Csizik Viktor – CMXKLC
+W04 Két megbeszélés összehasonlítása
+
+Kiinduló anyag:
+A november 16-i tanári MeetingNotesAPI és HTML5 kliens.
+A tanári alkalmazás egy megbeszélés átiratát és összefoglalóját jeleníti meg.
+A saját bővítés két külön megbeszélést hasonlít össze.
+
+Saját források:
+BlazorW04/Components/Home.razor
+Bejelentkezés, saját lista, két kiválasztó, két oszlop, cím és dátum,
+hibaüzenetek, közös és eltérő szavak jelölése.
+
+BlazorW04/Services/MeetingService.cs
+A tanári cookie-alapú API kliensoldali illesztése a Blazor szerverén.
+CSRF-token, e-mailes bejelentkezés, saját lista és az átiratok lekérése.
+Munkamenetenként elkülönített HttpClient és cookie-tároló.
+Külön megjelölt demóadatok a reprodukálható tesztekhez.
+
+BlazorW04/Services/TextComparison.cs
+Szó-előfordulások és darabszámok összehasonlítása.
+A kiemelés nem ír át és nem ment átiratot.
+
+BlazorW04/Program.cs és Components/App.razor
+Blazor Interactive Server indítás, scoped szolgáltatás és útválasztás.
+
+BlazorW04/wwwroot/style.css
+Kétoszlopos, kis képernyőn egymás alá rendeződő elrendezés.
+Sárga eltérés- és zöld közösszó-jelölés.
+
+Az előző, november 10-i W03 export megoldása csak fejlesztési előzmény.
+A beküldési csomag a november 16-i W04 feladatot tartalmazza.
+A tanári backend tulajdonosi ellenőrzését újrahasználja.
+
+AI-kódtámogatás:
+A megvalósítás és a tesztelés OpenAI Codex segítségével készült.

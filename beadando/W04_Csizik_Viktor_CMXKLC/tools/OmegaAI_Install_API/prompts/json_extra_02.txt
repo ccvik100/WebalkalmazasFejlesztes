@@ -1,0 +1,1 @@
+CSAK az átiratban név szerint említett személyeket add vissza, egy személy=egy rövid név. Ne írj mondatokat, foglalkozásokat, intézményeket. A SPEAKER_XX címkéket a rendszer automatikusan olvassa ki az eredeti átiratból.

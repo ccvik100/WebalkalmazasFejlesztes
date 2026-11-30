@@ -1,0 +1,24 @@
+MEGBESZÉLÉS ÖSSZEFOGLALÓ
+
+{{TITLE}}
+{{STARTED_AT}}
+
+ÖSSZEFOGLALÓ
+
+RÉSZTVEVŐK / EMLÍTETT SZEMÉLYEK
+(Csak az átiratból igazolható személyneveket és SPEAKER_XX azonosítókat sorold.
+ Ne másolj be felszólalást vagy leírást.)
+
+FŐ TÉMÁK
+
+MEGHOZOTT DÖNTÉSEK
+
+FELADATLISTA
+(Valóban elhangzott feladatok: feladat, felelős, határidő, prioritás.
+ Ha nem volt megállapítható feladat: Nincs egyértelműen azonosítható információ.)
+
+NYITOTT KÉRDÉSEK
+
+KOCKÁZATOK / FIGYELMEZTETÉSEK
+
+KÖVETKEZŐ LÉPÉSEK

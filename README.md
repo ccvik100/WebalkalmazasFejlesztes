@@ -1,3 +1,8 @@
+> A 2026. november 16-i új kiírás szerinti beadandó a **W04 – Két megbeszélés összehasonlítása**.
+> A küldésre összeállított csomag a [beadando/W04_Csizik_Viktor_CMXKLC.zip](beadando/W04_Csizik_Viktor_CMXKLC.zip),
+> a saját videóhoz és a még szükséges kurzusadatokhoz lásd a [beküldési ellenőrzőlistát](beadando/BEKULDES_ELOTT.txt).
+> Az alábbi W03-leírás a korábbi fejlesztési előzmény.
+
 # W03 Átirat export
 
 A Webalkalmazás-fejlesztés beadandó W03 feladata az Omega Meeting Notes kész átiratának mentése TXT és JSON formátumban. A weboldalon a feltöltéskor kapott megbeszélés-azonosítóval lehet betölteni az átiratot.

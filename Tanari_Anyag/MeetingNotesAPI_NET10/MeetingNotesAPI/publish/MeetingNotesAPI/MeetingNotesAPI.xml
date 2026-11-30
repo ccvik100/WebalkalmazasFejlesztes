@@ -1,0 +1,197 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>MeetingNotesAPI</name>
+    </assembly>
+    <members>
+        <member name="M:MeetingNotesAPI.Controllers.AiController.Chat(System.String,MeetingNotesAPI.Models.ChatRequest)">
+            <summary>Qwen kérdés-válasz: egyszerre küldi vissza a teljes JSON-választ.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.AiController.StreamChat(System.String,MeetingNotesAPI.Models.ChatRequest)">
+            <summary>Qwen tokenfolyam SSE-ben. A Swagger megjelenítője nem feltétlenül jeleníti meg élőben.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.AiController.Summary(System.String,MeetingNotesAPI.Models.SummaryRequest)">
+            <summary>Magyar megbeszélés-összesítő kész átiratból (nem szükséges újra elküldeni a hangot).</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.AiController.StreamSummary(System.String,MeetingNotesAPI.Models.SummaryRequest)">
+            <summary>Magyar összesítő generálásakor a Qwen részszövege folyamatosan érkezik.</summary>
+        </member>
+        <member name="T:MeetingNotesAPI.Controllers.AuthController">
+            <summary>
+            SQLite-ben tárolt Identity felhasználók kezelése. A végpontok HTML5-nek,
+            későbbi Blazor Server-nek és – megfelelő bejelentkezési klienssel – mobilnak
+            is felhasználhatók. Nem azonosak az OmegaAI saját API-kulcsaival.
+            </summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.AuthController.#ctor(Microsoft.AspNetCore.Identity.UserManager{MeetingNotesAPI.Identity.MeetingUser},Microsoft.AspNetCore.Identity.SignInManager{MeetingNotesAPI.Identity.MeetingUser},MeetingNotesAPI.Identity.MeetingEmailSender,Microsoft.AspNetCore.Antiforgery.IAntiforgery,Microsoft.Extensions.Configuration.IConfiguration,Microsoft.Extensions.Logging.ILogger{MeetingNotesAPI.Controllers.AuthController})">
+            <summary>
+            SQLite-ben tárolt Identity felhasználók kezelése. A végpontok HTML5-nek,
+            későbbi Blazor Server-nek és – megfelelő bejelentkezési klienssel – mobilnak
+            is felhasználhatók. Nem azonosak az OmegaAI saját API-kulcsaival.
+            </summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.AuthController.Csrf">
+            <summary>CSRF-védelmi token az 5500-as portról futó különálló HTML5 frontendnek.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.AuthController.Register(MeetingNotesAPI.Controllers.AuthController.RegisterRequest,System.Threading.CancellationToken)">
+            <summary>Regisztráció SQLite Identity-be; ellenőrző e-mail küldése.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.AuthController.Verify(MeetingNotesAPI.Controllers.AuthController.TokenRequest)">
+            <summary>Az e-mailben kapott egyszer használható tokent ellenőrzi.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.AuthController.Resend(MeetingNotesAPI.Controllers.AuthController.EmailRequest,System.Threading.CancellationToken)">
+            <summary>Az ellenőrző e-mail ismételt kiküldése; nem árul el felhasználólétezést.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.AuthController.Login(MeetingNotesAPI.Controllers.AuthController.LoginRequest,System.Threading.CancellationToken)">
+            <summary>E-mail és jelszó ellenőrzése, majd biztonságos HttpOnly munkamenet.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.AuthController.Me">
+            <summary>Jelenlegi bejelentkezett felhasználó; a cookie automatikusan érkezik.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.AuthController.Logout">
+            <summary>Az alkalmazás belépési sütijének érvénytelenítése.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.AuthController.Forgot(MeetingNotesAPI.Controllers.AuthController.EmailRequest,System.Threading.CancellationToken)">
+            <summary>Elfelejtett jelszó – visszaállítási hivatkozás e-mailben.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.AuthController.Reset(MeetingNotesAPI.Controllers.AuthController.ResetRequest)">
+            <summary>Érvényes visszaállító tokennel új jelszó beállítása.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.AuthController.Change(MeetingNotesAPI.Controllers.AuthController.ChangeRequest)">
+            <summary>A bejelentkezett felhasználó jelszavának megváltoztatása.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.MeetingsController.Upload(System.String,MeetingNotesAPI.Models.UploadMeetingRequest)">
+            <summary>Hang feltöltése, sorba állítása. HTTP 202 + id + jobs_ahead; az átirat még nem készült el.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.MeetingsController.ListMine">
+            <summary>Állapot: queued/running/completed/failed, sorpozíció és szakaszonkénti progress.</summary>
+            <summary>Korábbi saját feldolgozások listája, SQLite felhasználói tulajdon alapján.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.MeetingsController.Events(System.String,System.String)">
+            <summary>Feladat progress + Qwen tokenek SSE eseményekben, megszakításig nyitott kapcsolat.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.MeetingsController.Transcript(System.String,System.String)">
+            <summary>Kész szöveges átirat. A feladat befejezése előtt 404 lehet.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.MeetingsController.Segments(System.String,System.String)">
+            <summary>Időbélyegek és speaker címkék JSON tömbje.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.MeetingsController.SpeakerNames(System.String,System.String)">
+            <summary>A beszélőnevek korábban jóváhagyott leképezése.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.MeetingsController.AudioClip(System.String,System.String,System.Double,System.Double)">
+            <summary>Beszélőszakasz eredeti hangrészletének, tenant szerint védett lejátszása.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.MeetingsController.Summary(System.String,System.String)">
+            <summary>A Qwen által elkészített magyar megbeszélés-összesítő.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.MeetingsController.Cancel(System.String,System.String)">
+            <summary>Várakozó/futó feladat megszakításának kérése.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.MeetingsController.Delete(System.String,System.String)">
+            <summary>Saját befejezett feladat és az összes tárolt hanganyag törlése.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.MeetingsController.Rename(System.String,System.String,MeetingNotesAPI.Models.SpeakerNamesRequest)">
+            <summary>Beszélő címkéhez kézzel rendelt név; az átirat módosul, az összesítőt újra kell generálni.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.MeetingsController.ResumeSummary(System.String,System.String)">
+            <summary>Qwen-összesítő folytatása a korábban elkészült átiratból; a válasz 202 Accepted.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.MeetingsController.Regenerate(System.String,System.String)">
+            <summary>Összesítő újragenerálása a módosított személynevekkel, hang újrafeldolgozása nélkül.</summary>
+        </member>
+        <member name="T:MeetingNotesAPI.Controllers.PeopleController">
+            <summary>Tenant-specifikus személyek és hozzájárulás alapján rögzített hangminták.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.PeopleController.#ctor(MeetingNotesAPI.Infrastructure.OmegaAiGateway)">
+            <summary>Tenant-specifikus személyek és hozzájárulás alapján rögzített hangminták.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.PeopleController.List(System.String)">
+            <summary>Saját alkalmazás személylistája: név, szervezet, pozíció, mintaszám.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.PeopleController.Upsert(System.String,MeetingNotesAPI.Models.PersonRequest)">
+            <summary>Személy létrehozása vagy frissítése external_person_id alapján.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.PeopleController.Delete(System.String,System.String)">
+            <summary>Személy és összes hangminta törlése; csak megfelelő alkalmazási jogosultsággal.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.PeopleController.Enroll(System.String,System.String,MeetingNotesAPI.Models.VoiceSampleRequest)">
+            <summary>Jóváhagyott, 3-90 másodperces hangminta (max. 20/személy), aszinkron munkasor.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.PeopleController.Enrollment(System.String,System.String)">
+            <summary>Hangminta-vektorizálás állapota és sorpozíciója.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.PeopleController.Samples(System.String,System.String)">
+            <summary>Egy személy saját hangmintái, a privát SQLite hangblob nélkül.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.PeopleController.Audio(System.String,System.String,System.String)">
+            <summary>Hangminta visszajátszása hitelesítve. Biometrikus személyes adat.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.PeopleController.DeleteSample(System.String,System.String,System.String)">
+            <summary>Egy hangminta törlése; az OmegaAI újraszámítja az illető hangprofilját.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.SpeakerIdentificationController.Suggest(System.String,System.String,MeetingNotesAPI.Models.MatchRequest)">
+            <summary>
+            Beszélő → személy javaslatok. A similarity_percent NEM az azonosság valószínűsége!
+            Egyértelműnek nem bizonyítható találatot ismeretlenként kell kezelni.
+            </summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.SpeakerIdentificationController.AutoEnrollment(System.String,System.String)">
+            <summary>Beszélő személyének kézi jóváhagyása – csak bizonyíték és ellenőrzés után.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.SystemController.Live">
+            <summary>MeetingNotesAPI saját futásellenőrzése; ettől még az OmegaAI lehet leállítva.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.SystemController.CheckOmega(System.String)">
+            <summary>Megvizsgálja, hogy a helyi OmegaAI fut-e és a modellfájlok elérhetők-e.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.SystemController.Models(System.String)">
+            <summary>Teljes OmegaAI modelltábla: fájlok/függőségek és Qwen elérhetősége.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.SystemController.Hardware(System.String)">
+            <summary>CPU/GPU képességek; nem egyenlő a GPU-n sikeresen lefuttatott inferenciával.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Controllers.SystemController.Queue(System.String)">
+            <summary>Központi munkasor létszámai. Más tenantok feladatazonosítóit nem adja ki.</summary>
+        </member>
+        <member name="T:MeetingNotesAPI.Identity.MeetingEmailSender">
+            <summary>
+            Valódi SMTP-küldés. Nincs ál-e-mail és a megerősítő token nem kerül
+            a böngésző válaszába. Fejlesztéshez Mailpit/MailHog SMTP is megadható.
+            </summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Identity.MeetingEmailSender.#ctor(Microsoft.Extensions.Configuration.IConfiguration,Microsoft.Extensions.Logging.ILogger{MeetingNotesAPI.Identity.MeetingEmailSender})">
+            <summary>
+            Valódi SMTP-küldés. Nincs ál-e-mail és a megerősítő token nem kerül
+            a böngésző válaszába. Fejlesztéshez Mailpit/MailHog SMTP is megadható.
+            </summary>
+        </member>
+        <member name="T:MeetingNotesAPI.Identity.MeetingUser">
+            <summary>SQLite-alapú felhasználó, Microsoft Identity jelszóhash-sel.</summary>
+        </member>
+        <member name="T:MeetingNotesAPI.Infrastructure.ClientKeyMiddleware">
+            <summary>Csak bejelentkezett SQLite Identity felhasználó érheti el az /api/* műveleteket.</summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Infrastructure.ClientKeyMiddleware.#ctor(Microsoft.AspNetCore.Http.RequestDelegate)">
+            <summary>Csak bejelentkezett SQLite Identity felhasználó érheti el az /api/* műveleteket.</summary>
+        </member>
+        <member name="T:MeetingNotesAPI.Infrastructure.OmegaAiGateway">
+            <summary>
+            Egyetlen helyen kezeljük az OmegaAI címet, főkulcsot és tenantkulcsot.
+            A böngésző vagy mobil eszköz SOHA nem hívhatja közvetlenül a 8768-as portot.
+            </summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Infrastructure.OmegaAiGateway.#ctor(System.Net.Http.HttpClient,Microsoft.Extensions.Options.IOptions{MeetingNotesAPI.Models.MeetingOptions},Microsoft.Extensions.Logging.ILogger{MeetingNotesAPI.Infrastructure.OmegaAiGateway})">
+            <summary>
+            Egyetlen helyen kezeljük az OmegaAI címet, főkulcsot és tenantkulcsot.
+            A böngésző vagy mobil eszköz SOHA nem hívhatja közvetlenül a 8768-as portot.
+            </summary>
+        </member>
+        <member name="M:MeetingNotesAPI.Infrastructure.OmegaAiGateway.ForwardSseAsync(Microsoft.AspNetCore.Http.HttpContext,System.String,MeetingNotesAPI.Models.ClientOptions,System.Object)">
+            <summary>Qwen és feladatprogress SSE események pufferelés nélküli továbbítása.</summary>
+        </member>
+        <member name="T:MeetingNotesAPI.Models.ClientOptions">
+            <summary>Az OmegaAI felé átadott, hitelesített belső felhasználói kontextus.</summary>
+        </member>
+    </members>
+</doc>

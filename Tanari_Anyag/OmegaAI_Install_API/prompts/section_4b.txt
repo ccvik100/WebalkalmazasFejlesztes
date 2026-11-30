@@ -1,0 +1,8 @@
+Megbeszélés: {{TITLE}}; időpont: {{STARTED_AT}}.
+Feladat: {{INSTRUCTION}}
+{{EXTRA}}
+Válasz JSON szerkezete, pontos kulcsokkal: {{JSON_EXAMPLE}}
+Ne írj címeket, a kérésből és a szövegből ne találj ki adatot.
+FORRÁS KEZDETE
+{{FACTS}}
+FORRÁS VÉGE

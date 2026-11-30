@@ -1,0 +1,8 @@
+A következő, korábbi megbeszélés-részjegyzetekből készíts
+maximum 800 karakteres, tényszerű összefésült jegyzetet.
+Ne találj ki semmit, ne következtess új döntésre, és őrizd meg az
+elhangzott személyneveket, napirendeket, határidőket.
+Kizárólag a közölt jegyzetekből dolgozz.
+<<<
+{{FACTS}}
+>>>

@@ -1,0 +1,1 @@
+Egy feladat = egy sor. Ne másold ugyanazt kétszer. owner, deadline és priority csak ha a forrás konkrétan közli. Legfeljebb 5 tömör feladatot írj ebben az egy részletben.

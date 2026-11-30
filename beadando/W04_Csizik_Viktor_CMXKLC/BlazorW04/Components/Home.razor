@@ -1,0 +1,150 @@
+@page "/"
+@rendermode InteractiveServer
+@inject MeetingService Meetings
+
+<main>
+    <p class="course">OMEGA MEETING NOTES · W04</p>
+    <h1>Megbeszélések összehasonlítása</h1>
+    @if (Meetings.Demo)
+    {
+        <p class="demo">Demó mód · Mesterséges tesztadatok.</p>
+    }
+    @if (!loggedIn && !Meetings.Demo)
+    {
+        <form @onsubmit="LoginAsync" @onsubmit:preventDefault>
+            <label for="email">E-mail-cím</label>
+            <input id="email" type="email" @bind="email" required disabled="@busy" />
+            <label for="password">Jelszó</label>
+            <input id="password" type="password" @bind="password" required disabled="@busy" />
+            <button disabled="@busy">Bejelentkezés</button>
+        </form>
+    }
+    else
+    {
+        <button id="list-button" @onclick="RefreshAsync" disabled="@busy">Saját megbeszélések betöltése</button>
+        <form @onsubmit="CompareAsync" @onsubmit:preventDefault>
+            <div class="columns">
+                <div>
+                    <label for="left">Első megbeszélés</label>
+                    <select id="left" @bind="leftId" @bind:after="Clear" disabled="@busy" required>
+                        <option value="">Válassz megbeszélést</option>
+                        @foreach (var item in items)
+                        {
+                            <option value="@item.Id">@item.Title · @item.Time</option>
+                        }
+                    </select>
+                </div>
+                <div>
+                    <label for="right">Második megbeszélés</label>
+                    <select id="right" @bind="rightId" @bind:after="Clear" disabled="@busy" required>
+                        <option value="">Válassz megbeszélést</option>
+                        @foreach (var item in items)
+                        {
+                            <option value="@item.Id">@item.Title · @item.Time</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <button id="compare-button" disabled="@busy">Összehasonlítás</button>
+        </form>
+    }
+    <p id="status" role="status">@message</p>
+    @if (left is not null && right is not null)
+    {
+        <p>A sárga háttér a másik szövegben hiányzó vagy többször előforduló szavakat jelöli.
+            A zöld háttér a közös szavakat mutatja. A szórend változását nem vizsgáljuk.</p>
+        <div class="columns" id="comparison">
+            <section>
+                <h2>@left.Title</h2><p>@left.StartedAt</p>
+                <div class="transcript">@foreach (var word in TextComparison.Compare(left.Text, right.Text))
+                    {<span class="@(word.Different ? "different" : "common")">@word.Text</span>}</div>
+            </section>
+            <section>
+                <h2>@right.Title</h2><p>@right.StartedAt</p>
+                <div class="transcript">@foreach (var word in TextComparison.Compare(right.Text, left.Text))
+                    {<span class="@(word.Different ? "different" : "common")">@word.Text</span>}</div>
+            </section>
+        </div>
+    }
+</main>
+
+@code {
+    private string email = "", password = "", leftId = "", rightId = "";
+    private string message = "Jelentkezz be, majd válassz két saját megbeszélést.";
+    private bool loggedIn, busy;
+    private List<MeetingItem> items = [];
+    private MeetingText? left, right;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Meetings.Demo)
+            await RefreshAsync();
+    }
+
+    private void Clear()
+    {
+        left = right = null;
+        message = "Válassz két külön megbeszélést.";
+    }
+
+    private async Task LoginAsync()
+    {
+        await RunAsync(async () =>
+        {
+            await Meetings.LoginAsync(email, password);
+            loggedIn = true;
+            items = await Meetings.ListAsync();
+            message = items.Count == 0 ? "Még nincs saját megbeszélés." : "Válassz két külön megbeszélést.";
+        });
+        password = "";
+    }
+
+    private Task RefreshAsync() => RunAsync(async () =>
+    {
+        Clear();
+        items = await Meetings.ListAsync();
+        leftId = rightId = "";
+        message = items.Count == 0 ? "Még nincs saját megbeszélés." : "Válassz két külön megbeszélést.";
+    });
+
+    private Task CompareAsync() => RunAsync(async () =>
+    {
+        Clear();
+        if (leftId == rightId || !items.Any(x => x.Id == leftId) || !items.Any(x => x.Id == rightId))
+        {
+            message = "Két külön megbeszélést válassz.";
+            return;
+        }
+        var first = await Meetings.LoadAsync(items.Single(x => x.Id == leftId));
+        var second = await Meetings.LoadAsync(items.Single(x => x.Id == rightId));
+        left = first;
+        right = second;
+        message = "Az összehasonlítás elkészült.";
+    });
+
+    private async Task RunAsync(Func<Task> action)
+    {
+        if (busy) return;
+        busy = true;
+        try { await action(); }
+        catch (HttpRequestException error)
+        {
+            Clear();
+            if (error.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+            {
+                loggedIn = false;
+                items = [];
+            }
+            message = error.StatusCode switch
+            {
+                System.Net.HttpStatusCode.Unauthorized => "Bejelentkezés szükséges, vagy hibás belépési adatok.",
+                System.Net.HttpStatusCode.NotFound => "A saját megbeszélés vagy annak eredménye nem található.",
+                _ => "Az API nem érhető el, vagy elutasította a kérést."
+            };
+        }
+        catch (InvalidDataException error) { Clear(); message = error.Message; }
+        catch (OperationCanceledException) { Clear(); message = "Az API nem válaszolt időben."; }
+        catch (System.Text.Json.JsonException) { Clear(); message = "Az API válasza nem olvasható."; }
+        finally { busy = false; }
+    }
+}

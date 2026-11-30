@@ -1,0 +1,9 @@
+{
+  "MeetingNotes": {
+    "AllowedFrontendOrigins": [
+      "http://localhost:5500",
+      "http://127.0.0.1:5500",
+      "https://meetingnotes.omegacode.cloud"
+    ]
+  }
+}

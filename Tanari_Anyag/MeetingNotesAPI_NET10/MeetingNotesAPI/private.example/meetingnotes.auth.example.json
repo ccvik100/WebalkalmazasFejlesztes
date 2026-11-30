@@ -1,0 +1,14 @@
+{
+  "MeetingNotes": {
+    "RegistrationEnabled": true,
+    "FrontendBaseUrl": "http://localhost:5500",
+    "Email": {
+      "Host": "smtp.your-provider.example",
+      "Port": 587,
+      "StartTls": true,
+      "Username": "your-smtp-login",
+      "Password": "REPLACE_WITH_REAL_SECRET",
+      "From": "noreply@your-domain.example"
+    }
+  }
+}
