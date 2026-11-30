@@ -80,7 +80,3 @@ A Blazor újratöltése után újra be kell jelentkezni. A program a tanári fi�
 ## Függőségek és források
 
 BlazorW04 célkeretrendszer net10.0, külön NuGet-csomag nélkül. A MeetingNotesAPI NuGet-verzióit a saját csproj rögzíti, az OmegaAI Python-verzióit a két requirements fájl. A models, .venv, bin, obj, adatbázisok és kulcsok helyben keletkeznek.
-
-A saját változtatások részletei a MODOSITASOK.txt, a tényleges ellenőrzések a TESZTEK.txt fájlban vannak. A bemutato mappában három képernyőkép található.
-
-A fejlesztéshez, teszteléshez és dokumentáláshoz OpenAI Codex AI-kódtámogatást használtam. A bemutatóban a működést és a forráskódot saját magamnak kell elmagyaráznom.
